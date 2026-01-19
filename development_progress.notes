@@ -1,0 +1,63 @@
+Format:
+--------------------------------
+[2024-11-1]
+Notes:
+Ideas:
+TODO:
+Activity Log:
+TODO:
+--------------------------------
+[2025-04-14]
+Notes:
+    Dont forget to change appserviceprovider boot() to original state for production (https)
+TODO:
+    Client Side:
+        [ ] Update all searches to only exclude records with active status 514
+        [ ] Sort and Filter by department
+        [ ] Make all department fields clickable to do instant searche
+
+    Admin Side:
+        [ ] Create new views for active and inactive users
+        [x] Create department list views
+            [√] Retrive departments from Users table and clean data
+            [ ] store in new table 'Departments'
+        [x] Finish logic for creating update request
+            [√] Retrieve data on submit
+            [ ] Save data to database
+            [ ] Send email to supervisor
+                [ ] Email must contain a link to page with all the relevent information to approve or deny
+            [ ] Send email to user
+        [ ] Create view to show all change requests
+            [ ]  If there is a pending change request, new request cannot be created.
+
+[2024-11-1]
+TODO:
+    [√] Create route to redirect login based on the role
+        - If admin, route to back office including the route to update
+        - If user, route to user profile update
+    [√] Create route to update user profile
+    [ ] Create UI for profile update Format
+    [ ] Add cron job for automatic import:
+
+        To create a cron job that executes a task at 1 AM and 1 PM each day, you can modify the existing command as follows:
+
+        1. Open your crontab file for editing by running:
+
+        ```bash
+        crontab -e
+        ```
+
+        2. Add the following line to the crontab:
+
+        ```bash
+        0 1,13 * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+        ```
+
+        ### Explanation:
+        - `0` specifies that the task should run at the start of the hour.
+        - `1,13` indicates that the task will run at 1 AM (1) and 1 PM (13).
+        - `* * *` means every day of every month.
+
+        After saving the file, the cron job will be set to execute the specified command at 1 AM and 1 PM daily.
+
+    [ ] Create filter by department

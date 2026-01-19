@@ -1,0 +1,45 @@
+# Development Progress
+
+Format:
+--------------------------------
+[2024-11-1]
+Notes:
+Ideas:
+TODO:
+Activity Log:
+TODO:
+--------------------------------
+[2025-04-14]
+
+TODO
+[2024-11-1]
+TODO:
+    [√] Create route to redirect login based on the role
+        - If admin, route to back office including the route to update
+        - If user, route to user profile update
+    [√] Create route to update user profile
+    [ ] Create UI for profile update Format
+    [ ] Add cron job for automatic import:
+
+        To create a cron job that executes a task at 1 AM and 1 PM each day, you can modify the existing command as follows:
+
+        1. Open your crontab file for editing by running:
+
+        ```bash
+        crontab -e
+        ```
+
+        2. Add the following line to the crontab:
+
+        ```bash
+        0 1,13 * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+        ```
+
+        ### Explanation:
+        - `0` specifies that the task should run at the start of the hour.
+        - `1,13` indicates that the task will run at 1 AM (1) and 1 PM (13).
+        - `* * *` means every day of every month.
+
+        After saving the file, the cron job will be set to execute the specified command at 1 AM and 1 PM daily.
+
+    [ ] Create filter by department
